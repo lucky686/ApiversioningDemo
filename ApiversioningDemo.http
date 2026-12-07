@@ -1,0 +1,6 @@
+@ApiversioningDemo_HostAddress = http://localhost:5279
+
+GET {{ApiversioningDemo_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

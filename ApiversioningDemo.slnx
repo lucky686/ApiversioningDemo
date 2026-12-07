@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../AspversioningDemo.Tests/AspversioningDemo.Tests.csproj" />
+  <Project Path="ApiversioningDemo.csproj" />
+</Solution>
