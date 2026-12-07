@@ -13,8 +13,8 @@ pool:
 variables:
     buildPlatform: 'Any CPU'
     buildConfiguration:  'Release'
-    solution: '**/lucky686.ApiversioningDemo.sln'
-    project: '**/lucky686.ApiversioningDemo.csproj'
+    solution: '**/ApiversioningDemo.sln'
+    project: '**/ApiversioningDemo.csproj'
 
 steps:
 - task: NuGetToolInstaller@1
@@ -35,7 +35,7 @@ steps:
   displayName: 'Run Tests'
   inputs:
     command: 'test'
-    projects: '**/lucky686.ApiversioningDemo.Tests.csproj'
+    projects: '**/ApiversioningDemo.Tests.csproj'
     arguments: '--configuration $(BuildConfiguration)'
 
 - task: DotNetCoreCLI@2
