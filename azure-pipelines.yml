@@ -4,55 +4,59 @@
 # https://aka.ms/yaml
 
 
+
 trigger:
-- none
+- main
 
 pool:
-    vmImage: 'windows-latest'
+  vmImage: 'windows-latest'
 
 variables:
-    buildPlatform: 'Any CPU'
-    buildConfiguration:  'Release'
-    solution: '**/ApiversioningDemo.sln'
-    project: '**/ApiversioningDemo.csproj'
-    testProject: '**/ApiversioningDemo.Tests.csproj'
+  buildConfiguration: 'Release'
+  solution: '**/ApiversioningDemo.sln'
+  project: '**/ApiversioningDemo.csproj'
+  testProject: '**/AspversioningDemo.Tests.csproj'
 
 steps:
-- task: NuGetToolInstaller@1
-  name: 'NuGetToolInstaller'
-  displayName: 'Nuget Tool Installer'
 
-- task: NuGetCommand@2
-  name: 'NuGetRestore'
-  displayName: 'Nuget restore packages'
+- task: UseDotNet@2
+  displayName: 'Install .NET 10'
   inputs:
-      command: 'restore'
-      restoreSolution: '$(solution)'
-      feedsToUse: 'select'
-
+    packageType: 'sdk'
+    version: '10.x'
 
 - task: DotNetCoreCLI@2
-  name: 'Tests'
-  displayName: 'Run Tests'
+  displayName: 'Restore'
+  inputs:
+    command: 'restore'
+    projects: '$(solution)'
+
+- task: DotNetCoreCLI@2
+  displayName: 'Build'
+  inputs:
+    command: 'build'
+    projects: '$(solution)'
+    arguments: '--configuration $(buildConfiguration) --no-restore'
+
+- task: DotNetCoreCLI@2
+  displayName: 'Run Unit Tests'
   inputs:
     command: 'test'
-    projects: '**/ApiversioningDemo.Tests.csproj'
-    arguments: '--configuration $(buildConfiguration)'
+    projects: '$(testProject)'
+    arguments: '--configuration $(buildConfiguration) --no-build --no-restore'
 
 - task: DotNetCoreCLI@2
-  name: 'Publish'
-  displayName: 'Publish'
+  displayName: 'Publish Web API'
   inputs:
     command: 'publish'
     publishWebProjects: false
     projects: '$(project)'
-    arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
-    zipAfterPublish: false
+    arguments: '--configuration $(buildConfiguration) --no-build --no-restore --output $(Build.ArtifactStagingDirectory)'
 
 - task: PublishBuildArtifacts@1
-  name: 'PublishBuildArtifacts'
-  displayName: 'Publish Build Artifacts'
+  displayName: 'Publish Artifacts'
   inputs:
     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
     ArtifactName: 'ApiversioningDemo'
     publishLocation: 'Container'
+
