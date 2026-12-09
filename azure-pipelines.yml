@@ -15,6 +15,7 @@ variables:
     buildConfiguration:  'Release'
     solution: '**/ApiversioningDemo.sln'
     project: '**/ApiversioningDemo.csproj'
+    testProject: '**/ApiversioningDemo.Tests.csproj'
 
 steps:
 - task: NuGetToolInstaller@1
@@ -36,7 +37,7 @@ steps:
   inputs:
     command: 'test'
     projects: '**/ApiversioningDemo.Tests.csproj'
-    arguments: '--configuration $(BuildConfiguration)'
+    arguments: '--configuration $(buildConfiguration)'
 
 - task: DotNetCoreCLI@2
   name: 'Publish'
@@ -45,7 +46,7 @@ steps:
     command: 'publish'
     publishWebProjects: false
     projects: '$(project)'
-    arguments: '--configuration $(BuildConfiguration) --output $(Build.ArtifactStagingDirectory)'
+    arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
     zipAfterPublish: false
 
 - task: PublishBuildArtifacts@1
